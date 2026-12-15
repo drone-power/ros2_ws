@@ -14,7 +14,7 @@ class PID(Node):
         self.timer = self.create_timer(self.timer_period, self.timer_callback)
 
 
-        self.target = 2000.0
+        self.target = 20.0
 
         self.h = 0.0
         self.v = 0.0
@@ -27,6 +27,8 @@ class PID(Node):
         self.kp2 = 0.00175
         self.kd2 = 0.40611
 
+        self.frm = 200.0
+
     def listener_callback(self, msg):
         self.h = msg.data
     #self.get_logger().info('write: "%f"' % msg.data)
@@ -36,6 +38,12 @@ class PID(Node):
     def timer_callback(self):
         d = self.target-self.h
         fr = self.kp*d-self.kd*self.v+self.g*self.mass-self.kp2*d**2-self.kd2*self.v**2
+        if fr <= 0.0:
+            fr = 0.0
+        elif fr >= self.frm:
+            fr = self.frm
+        self.h += self.v*self.timer_period
+        self.v += (fr/self.mass - self.g)*self.timer_period
         msg = Float32()
         msg.data = fr
         self.publisher_.publish(msg)
