@@ -1,6 +1,7 @@
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String, Float32
+import random
 
 class Sensor(Node):
     def __init__(self):
@@ -27,19 +28,19 @@ class Sensor(Node):
 
     def timer_callback(self):
         if self.h is None:
-            self.get_logger().info('write h: "%s"' % "None")
+            self.get_logger().info('write true h: "%s"' % "None")
         else:
-            self.get_logger().info('write h: "%f"' % self.h)
+            self.get_logger().info('write true h: "%f"' % self.h)
             msg = Float32()
-            msg.data = self.h
+            msg.data = random.gauss(self.h, 0.1+abs(self.h*0.02))
             self.pub.publish(msg)
         
         if self.v is None:
-            self.get_logger().info('write v: "%s"' % "None")
+            self.get_logger().info('write true v: "%s"' % "None")
         else:
-            self.get_logger().info('write v: "%f"' % self.v)
+            self.get_logger().info('write true v: "%f"' % self.v)
             msg2 = Float32()
-            msg2.data = self.v
+            msg2.data = random.gauss(self.v, 0.1+abs(self.v*0.02))
             self.pub2.publish(msg2)
 
 def main(args=None):
