@@ -10,7 +10,7 @@ class Logger(Node):
         self.sub2 = self.create_subscription(Float64, "velocity", self.listener_callback2, 10)
         self.sub3 = self.create_subscription(Float64, "sensor_height", self.listener_callback3, 10)
         self.sub4 = self.create_subscription(Float64, "sensor_velocity", self.listener_callback4, 10)
-        self.sub5 = self.create_subscription(Float364, "force", self.listener_callback5, 10)
+        self.sub5 = self.create_subscription(Float64, "force", self.listener_callback5, 10)
 
         self.timer_period = 0.05
 

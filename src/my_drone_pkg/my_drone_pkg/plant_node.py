@@ -5,6 +5,9 @@ from std_msgs.msg import Float64
 class Simulator(Node):
     def __init__(self):
         super().__init__("simulator")
+        self.declare_parameter("mass", 1.0)
+        self.declare_parameter("frm", 200.0)
+
         self.publisher_ = self.create_publisher(Float64, "height", 10)
         self.publisher2_ = self.create_publisher(Float64, "velocity", 10)
         self.sub = self.create_subscription(Float64, "force", self.listener_callback, 10)
@@ -16,8 +19,8 @@ class Simulator(Node):
         self.zv = 0.0
         self.za = -9.81
         self.f = 0.0
-        self.mass = 1.0
-        self.frm = 200.0
+        self.mass = self.get_parameter("mass").value
+        self.frm = self.get_parameter("frm").value
 
         self.gr = True
 

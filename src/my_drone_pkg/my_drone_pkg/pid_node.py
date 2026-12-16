@@ -5,6 +5,14 @@ from std_msgs.msg import Float64
 class PID(Node):
     def __init__(self):
         super().__init__("pid")
+        self.declare_parameter("target", 200.0)
+        self.declare_parameter("mass", 1.0)
+        self.declare_parameter("frm", 200.0)
+        self.declare_parameter("kp", 9.670)
+        self.declare_parameter("kd", 4.721)
+        self.declare_parameter("kp2", 0.00175)
+        self.declare_parameter("kd2", 0.40611)
+
         self.publisher_ = self.create_publisher(Float64, "force", 10)
         self.sub = self.create_subscription(Float64, "sensor_height", self.listener_callback, 10)
         self.sub2 = self.create_subscription(Float64, "sensor_velocity", self.listener_callback_2, 10)
@@ -14,20 +22,20 @@ class PID(Node):
         self.timer = self.create_timer(self.timer_period, self.timer_callback)
 
 
-        self.target = 200.0
+        self.target = self.get_parameter("target").value
 
         self.h = 0.0
         self.v = 0.0
         self.g = 9.81
 
-        self.mass = 1.0
+        self.mass = self.get_parameter("mass").value
 
-        self.kp = 9.670
-        self.kd = 4.721
-        self.kp2 = 0.00175
-        self.kd2 = 0.40611
+        self.kp = self.get_parameter("kp").value
+        self.kd = self.get_parameter("kd").value
+        self.kp2 =self.get_parameter("kp2").value
+        self.kd2 = self.get_parameter("kd2").value
 
-        self.frm = 200.0
+        self.frm = self.get_parameter("frm").value
 
         self.alpha = 0.2
         self.beta = 0.05
