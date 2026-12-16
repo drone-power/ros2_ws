@@ -1,16 +1,16 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Float32
+from std_msgs.msg import Float64
 import random
 
 class Sensor(Node):
     def __init__(self):
         super().__init__("sensor")
-        self.sub = self.create_subscription(Float32, "height", self.listener_callback, 10)
-        self.sub2 = self.create_subscription(Float32, "velocity", self.listener_callback_2, 10)
+        self.sub = self.create_subscription(Float64, "height", self.listener_callback, 10)
+        self.sub2 = self.create_subscription(Float64, "velocity", self.listener_callback_2, 10)
 
-        self.pub = self.create_publisher(Float32, "sensor_height", 10)
-        self.pub2 = self.create_publisher(Float32, "sensor_velocity", 10)
+        self.pub = self.create_publisher(Float64, "sensor_height", 10)
+        self.pub2 = self.create_publisher(Float64, "sensor_velocity", 10)
 
         self.h = None
         self.v = None
@@ -31,7 +31,7 @@ class Sensor(Node):
             self.get_logger().info('write true h: "%s"' % "None")
         else:
             self.get_logger().info('write true h: "%f"' % self.h)
-            msg = Float32()
+            msg = Float64()
             msg.data = random.gauss(self.h, 0.1+abs(self.h*0.02))
             self.pub.publish(msg)
         
@@ -39,7 +39,7 @@ class Sensor(Node):
             self.get_logger().info('write true v: "%s"' % "None")
         else:
             self.get_logger().info('write true v: "%f"' % self.v)
-            msg2 = Float32()
+            msg2 = Float64()
             msg2.data = random.gauss(self.v, 0.1+abs(self.v*0.02))
             self.pub2.publish(msg2)
 

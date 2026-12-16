@@ -2,5 +2,6 @@ build/
 install/
 log/
 logs/
+plots/
 __pycache__/
 *.pyc

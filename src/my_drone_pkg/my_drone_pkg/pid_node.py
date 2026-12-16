@@ -1,13 +1,13 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import  Float32
+from std_msgs.msg import Float64
 
 class PID(Node):
     def __init__(self):
         super().__init__("pid")
-        self.publisher_ = self.create_publisher(Float32, "force", 10)
-        self.sub = self.create_subscription(Float32, "sensor_height", self.listener_callback, 10)
-        self.sub2 = self.create_subscription(Float32, "sensor_velocity", self.listener_callback_2, 10)
+        self.publisher_ = self.create_publisher(Float64, "force", 10)
+        self.sub = self.create_subscription(Float64, "sensor_height", self.listener_callback, 10)
+        self.sub2 = self.create_subscription(Float64, "sensor_velocity", self.listener_callback_2, 10)
         
         self.timer_period = 0.02
         
@@ -47,7 +47,7 @@ class PID(Node):
             fr = self.frm
         self.v += (fr/self.mass - self.g)*self.timer_period
         self.h += self.v*self.timer_period
-        msg = Float32()
+        msg = Float64()
         msg.data = fr
         self.publisher_.publish(msg)
 

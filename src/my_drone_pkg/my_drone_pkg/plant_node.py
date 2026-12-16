@@ -1,13 +1,13 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Float32
+from std_msgs.msg import Float64
 
 class Simulator(Node):
     def __init__(self):
         super().__init__("simulator")
-        self.publisher_ = self.create_publisher(Float32, "height", 10)
-        self.publisher2_ = self.create_publisher(Float32, "velocity", 10)
-        self.sub = self.create_subscription(Float32, "force", self.listener_callback, 10)
+        self.publisher_ = self.create_publisher(Float64, "height", 10)
+        self.publisher2_ = self.create_publisher(Float64, "velocity", 10)
+        self.sub = self.create_subscription(Float64, "force", self.listener_callback, 10)
         self.timer_period = 0.01
 
         self.timer = self.create_timer(self.timer_period, self.timer_callback)
@@ -33,12 +33,12 @@ class Simulator(Node):
         else:
             self.gr = True
 
-        msg = Float32()
+        msg = Float64()
         msg.data = self.z
         self.publisher_.publish(msg)
         #self.get_logger().info('Publishing: Cor "%f"' % msg.data)
 
-        msg2 = Float32()
+        msg2 = Float64()
         msg2.data = self.zv
         self.publisher2_.publish(msg2)
         #self.get_logger().info('Publishing: Vel "%f"' % msg2.data)
