@@ -28,6 +28,13 @@ colcon build --symlink-install
 source install/setup.bash
 ros2 launch my_drone_pkg sim.launch.py
 
+Verification:
+ros2 topic list -t
+ros2 topic hz /height
+ros2 topic echo /heightht
+
+Possible jitter cause Python/WSL
+
 Logger:
 logger_node subscribes to /height, /velocity, /sensor_height,
 /sensor_velocity and /force, and writes the latest values to a CSV file
