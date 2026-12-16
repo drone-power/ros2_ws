@@ -1,10 +1,10 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import String, Float32
+from std_msgs.msg import Float32
 
-class HeightPublisher(Node):
+class Simulator(Node):
     def __init__(self):
-        super().__init__("height_publisher")
+        super().__init__("simulator")
         self.publisher_ = self.create_publisher(Float32, "height", 10)
         self.publisher2_ = self.create_publisher(Float32, "velocity", 10)
         self.sub = self.create_subscription(Float32, "force", self.listener_callback, 10)
@@ -53,13 +53,13 @@ class HeightPublisher(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    height_publisher = HeightPublisher()
+    simulator = Simulator()
     try:
-        rclpy.spin(height_publisher)
+        rclpy.spin(simulator)
     except KeyboardInterrupt:
         pass
     finally:
-        height_publisher.destroy_node()
+        simulator.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
 

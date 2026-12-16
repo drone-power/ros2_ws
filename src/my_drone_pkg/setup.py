@@ -29,7 +29,8 @@ setup(
         'console_scripts': [
             'plant_node = my_drone_pkg.plant_node:main',
             'sensor_node = my_drone_pkg.sensor_node:main',
-            'pid_node = my_drone_pkg.pid_node:main'
+            'pid_node = my_drone_pkg.pid_node:main',
+            'logger_node = my_drone_pkg.logger_node:main',
         ],
     },
 )
