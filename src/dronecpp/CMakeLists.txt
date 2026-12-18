@@ -11,9 +11,15 @@ find_package(std_msgs REQUIRED)
 
 add_executable(pid_node src/pid_node.cpp)
 ament_target_dependencies(pid_node rclcpp std_msgs)
+add_executable(sensor_node src/sensor_node.cpp)
+ament_target_dependencies(sensor_node rclcpp std_msgs)
+add_executable(plant_node src/plant_node.cpp)
+ament_target_dependencies(plant_node rclcpp std_msgs)
 
 install(TARGETS
   pid_node
+  sensor_node
+  plant_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
