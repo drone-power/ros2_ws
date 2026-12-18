@@ -18,6 +18,10 @@ ament_target_dependencies(plant_node rclcpp std_msgs)
 add_executable(predictor_node src/predictor_node.cpp)
 ament_target_dependencies(predictor_node rclcpp std_msgs)
 
+install(DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
+)
+
 install(TARGETS
   pid_node
   sensor_node
@@ -26,8 +30,6 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 
-# блок тестов можно оставить, но если сборка ругается на ament_lint_auto —
-# закомментируй его целиком
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   set(ament_cmake_copyright_FOUND TRUE)
