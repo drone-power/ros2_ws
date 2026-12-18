@@ -15,11 +15,14 @@ add_executable(sensor_node src/sensor_node.cpp)
 ament_target_dependencies(sensor_node rclcpp std_msgs)
 add_executable(plant_node src/plant_node.cpp)
 ament_target_dependencies(plant_node rclcpp std_msgs)
+add_executable(predictor_node src/predictor_node.cpp)
+ament_target_dependencies(predictor_node rclcpp std_msgs)
 
 install(TARGETS
   pid_node
   sensor_node
   plant_node
+  predictor_node
   DESTINATION lib/${PROJECT_NAME}
 )
 

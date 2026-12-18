@@ -10,21 +10,53 @@ using F64 = std_msgs::msg::Float64;
 
 class SimplePublisher : public rclcpp::Node{
 public:
-    SimplePublisher() : Node("pid_node"), counter_(0){
-        publisher_ = this->create_publisher<std_msgs::msg::Float64>("cpp_float", 10);
-        timer_ = this->create_wall_timer(500ms,  [this]() { this->timer_callback(); });}
+    SimplePublisher() : Node("pid_node"){
+        publisher_ = this->create_publisher<std_msgs::msg::Float64>("force", 10);
+        timer_ = this->create_wall_timer(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::duration<double>(dt)),  [this]() { this->timer_callback(); });
+        sub_ = this->create_subscription<F64>("estimate_height", 10, [this](const F64::SharedPtr inp) {this->listener_callback(inp);});
+        sub2_ = this->create_subscription<F64>("estimate_velocity", 10, [this](const F64::SharedPtr inp) {this->listener_callback_2(inp);});}
 
 private:
     void timer_callback(){
-        auto msg = std_msgs::msg::Float64();
-        msg.data = static_cast<double>(counter_);
-        publisher_->publish(msg);
-        RCLCPP_INFO(this->get_logger(), "Publishing: %f", msg.data);
-        counter_++;}
+        d = target-h;
+        fr = kp*d-kd*v+g*mass-kp2*d*d-kd2*v*v;
+        if (fr > frm){
+            fr = frm;}
+        else if (fr < 0.0){
+            fr = 0.0;}
+        msg.data = fr;
+        publisher_->publish(msg);}
+        // RCLCPP_INFO(this->get_logger(), "Publishing: %f", msg.data);}
+
+    void listener_callback(const F64::SharedPtr inp){
+        h = inp->data;
+    }
+    void listener_callback_2(const F64::SharedPtr inp){
+        v = inp->data;
+    }
 
     rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr publisher_;
     rclcpp::TimerBase::SharedPtr timer_;
-    size_t counter_;};
+    rclcpp::Subscription<F64>::SharedPtr sub_;
+    rclcpp::Subscription<F64>::SharedPtr sub2_;
+
+    double dt = 0.02;
+    
+    double target = 200.0;
+    double frm = 200.0;
+
+    double kp = 9.670;
+    double kd = 4.721;
+    double kp2 = 0.00175;
+    double kd2 = 0.40611;
+
+    double h = 0.0;
+    double v = 0.0;
+    double g = 9.81;
+    double mass = 1.0;
+    double fr = 0.0;
+    double d;
+    F64 msg;};
 
 int main(int argc, char ** argv){
     rclcpp::init(argc, argv);
