@@ -31,11 +31,10 @@ private:
         v = (h <= 0.0) ? 0.0 : v;
         msgh.data = h;
         pub_->publish(msgh);
-        RCLCPP_INFO(this->get_logger(), "true h: %f", h);
+        // RCLCPP_INFO(this->get_logger(), "true h: %f", h);
         msgv.data = v;
-        pub2_->publish(msgv);
-        RCLCPP_INFO(this->get_logger(), "true v: %f", v);
-    }
+        pub2_->publish(msgv);}
+        // RCLCPP_INFO(this->get_logger(), "true v: %f", v);}
     
     rclcpp::Subscription<std_msgs::msg::Float64>::SharedPtr sub_;
     rclcpp::Subscription<std_msgs::msg::Float64>::SharedPtr sub2_;

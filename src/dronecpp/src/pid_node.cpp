@@ -8,9 +8,9 @@
 using namespace std::chrono_literals;
 using F64 = std_msgs::msg::Float64;
 
-class SimplePublisher : public rclcpp::Node{
+class PID : public rclcpp::Node{
 public:
-    SimplePublisher() : Node("pid_node"){
+    PID() : Node("pid_node"){
         publisher_ = this->create_publisher<std_msgs::msg::Float64>("force", 10);
         timer_ = this->create_wall_timer(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::duration<double>(dt)),  [this]() { this->timer_callback(); });
         sub_ = this->create_subscription<F64>("estimate_height", 10, [this](const F64::SharedPtr inp) {this->listener_callback(inp);});
@@ -60,6 +60,6 @@ private:
 
 int main(int argc, char ** argv){
     rclcpp::init(argc, argv);
-    rclcpp::spin(std::make_shared<SimplePublisher>());
+    rclcpp::spin(std::make_shared<PID>());
     rclcpp::shutdown();
     return 0;}

@@ -21,8 +21,8 @@ private:
         else if (inp->data < 0.0){
             f = 0.0;}
         else {
-            f = inp->data;}
-        RCLCPP_INFO(this->get_logger(), "I heard: %f", inp->data);}
+            f = inp->data;}}
+        // RCLCPP_INFO(this->get_logger(), "I heard: %f", inp->data);}
     
     void timer_callback(){
         zv += (za+f/mass)*dt;
@@ -38,11 +38,11 @@ private:
 
         msgh.data = this->z;
         pub_->publish(msgh);
-        RCLCPP_INFO(this->get_logger(), "true h: %f", msgh.data);
+        // RCLCPP_INFO(this->get_logger(), "true h: %f", msgh.data);
 
         msgv.data = this->zv;
-        pub2_->publish(msgv);
-        RCLCPP_INFO(this->get_logger(), "true v: %f", msgv.data);}
+        pub2_->publish(msgv);}
+        // RCLCPP_INFO(this->get_logger(), "true v: %f", msgv.data);}
 
     rclcpp::Subscription<F64>::SharedPtr subscription_;
     rclcpp::TimerBase::SharedPtr timer_;
